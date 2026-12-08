@@ -1,4 +1,5 @@
 ## 🇬🇧 English
+![logo](https://raw.githubusercontent.com/UlasKuzgunDev/SpeedTypingPractice/HEAD/logo.png)
 
 ### Speed typing practice in the browser
 
@@ -64,6 +65,7 @@ MIT
 * * *
 
 ## 🇹🇷 Türkçe
+![logo](logo.png)
 
 ### Tarayıcıda hızlı yazma pratiği
 
