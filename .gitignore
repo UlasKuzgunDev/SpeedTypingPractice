@@ -1,0 +1,8 @@
+# Personal stats files saved by the app
+*.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

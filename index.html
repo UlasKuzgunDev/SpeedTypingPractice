@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hızlı Yazma Pratiği</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 data-i18n="heading">Hızlı Yazma Pratiği</h1>
+    <div class="header-right">
+      <nav class="tabs">
+        <button class="tab active" data-tab="practice" data-i18n="tab_practice">Antrenman</button>
+        <button class="tab" data-tab="stats" data-i18n="tab_stats">İstatistikler</button>
+        <button class="tab" data-tab="storage" data-i18n="tab_storage">Kayıt Dosyası</button>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Dil / Language">
+        <button class="lang-option active" data-lang="tr" title="Türkçe">tr</button>
+        <button class="lang-option" data-lang="en" title="English">en</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="storage-notice" class="notice hidden"></div>
+
+  <main>
+    <!-- PRACTICE -->
+    <section id="practice" class="panel active">
+      <div class="settings">
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="mode">mod</span>
+          <button class="option active" data-mode="time" data-i18n="mode_time">süreli</button>
+          <button class="option" data-mode="words" data-i18n="mode_words">kelime sayısı</button>
+        </div>
+        <div class="setting-group" id="target-group"></div>
+      </div>
+
+      <div class="live-stats">
+        <div><span id="live-time">30</span><small id="live-time-label">sn kaldı</small></div>
+        <div><span id="live-wpm">0</span><small>WPM</small></div>
+        <div><span id="live-progress">0</span><small data-i18n="live_words">kelime</small></div>
+      </div>
+
+      <div class="word-window"><div class="words" id="words"></div></div>
+
+      <div class="input-row">
+        <input id="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               placeholder="Buraya yaz…" data-i18n-placeholder="placeholder">
+        <div class="input-buttons">
+          <button id="restart-btn" class="btn" data-i18n="restart">Yeniden başlat</button>
+          <button id="stop-btn" class="btn btn-danger" disabled data-i18n="stop">Bitir</button>
+        </div>
+      </div>
+      <p class="hint" id="hint">Kelimeyi yazıp <kbd>boşluk</kbd> ile geç.</p>
+
+      <div id="result" class="result hidden">
+        <div class="result-main">
+          <div class="result-wpm"><b id="res-wpm">0</b><span data-i18n="res_net">Net WPM</span></div>
+          <div class="result-rank">
+            <div class="rank-animal" id="result-animal">🐢</div>
+            <div>
+              <div class="rank-name" id="result-rank-name">Kaplumbağa</div>
+              <div class="rank-label" id="result-rank-label">Kötü</div>
+            </div>
+          </div>
+        </div>
+        <dl class="result-stats">
+          <div><dt data-i18n="res_raw">Ham WPM</dt><dd id="res-raw">0</dd></div>
+          <div><dt data-i18n="res_accuracy">Doğruluk</dt><dd id="res-accuracy">0%</dd></div>
+          <div><dt data-i18n="res_words">Doğru / Yanlış</dt><dd id="res-words">0 / 0</dd></div>
+          <div><dt data-i18n="res_time">Süre</dt><dd id="res-time">0 sn</dd></div>
+        </dl>
+        <p class="result-comment" id="result-comment"></p>
+        <p class="save-note" id="result-saved"></p>
+      </div>
+
+      <details class="scale">
+        <summary data-i18n="scale_title">Derece ölçeği nasıl belirleniyor?</summary>
+        <p data-i18n-html="scale_text"></p>
+        <table id="scale-table"></table>
+      </details>
+    </section>
+
+    <!-- STATISTICS -->
+    <section id="stats" class="panel">
+      <div class="summary" id="summary"></div>
+      <div class="table-toolbar">
+        <label><span data-i18n="filter">Filtre:</span>
+          <select id="filter">
+            <option value="all" data-i18n="filter_all">Tüm testler</option>
+            <option value="time" data-i18n="filter_time">Süreli</option>
+            <option value="words" data-i18n="filter_words">Kelime sayısı</option>
+          </select>
+        </label>
+        <button id="delete-all" class="btn btn-danger" data-i18n="delete_all">Tüm kayıtları sil</button>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_date">Tarih</th><th data-i18n="th_mode">Mod</th><th data-i18n="th_net">Net WPM</th>
+              <th data-i18n="th_raw">Ham WPM</th><th data-i18n="th_accuracy">Doğruluk</th>
+              <th data-i18n="th_words">Doğru / Yanlış</th><th data-i18n="th_time">Süre</th>
+              <th data-i18n="th_rank">Derece</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty" data-i18n="empty">Henüz kayıtlı test yok. Antrenman sekmesinden bir test bitir!</p>
+    </section>
+
+    <!-- SAVE FILE -->
+    <section id="storage" class="panel">
+      <h2 data-i18n="storage_title">İstatistiklerin nereye kaydediliyor?</h2>
+      <p id="storage-status" class="storage-status"></p>
+
+      <div id="fs-supported">
+        <p data-i18n-html="storage_supported"></p>
+        <div class="btn-row">
+          <button id="file-create" class="btn btn-primary" data-i18n="file_create">Yeni kayıt dosyası oluştur</button>
+          <button id="file-open" class="btn" data-i18n="file_open">Var olan dosyayı aç</button>
+          <button id="file-reconnect" class="btn hidden" data-i18n="file_reconnect">Dosyaya yeniden bağlan</button>
+          <button id="file-disconnect" class="btn hidden" data-i18n="file_disconnect">Dosya bağlantısını kaldır</button>
+        </div>
+      </div>
+
+      <div id="fs-unsupported" class="hidden">
+        <p data-i18n-html="storage_unsupported"></p>
+      </div>
+
+      <h3 data-i18n="manual_backup">Elle yedekleme</h3>
+      <div class="btn-row">
+        <button id="json-export" class="btn" data-i18n="json_export">JSON olarak indir</button>
+        <label class="btn"><span data-i18n="json_import">JSON içe aktar</span>
+          <input id="json-import" type="file" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-i18n="footer_note"></footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/ranks.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
