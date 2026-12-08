@@ -7,8 +7,6 @@ English | [Türkçe](README.tr.md)
 > [!NOTE]
 > A small typing practice site. You type the words on the screen, and at the end you get your net WPM, raw WPM, accuracy and a rank from snail to falcon. Everything runs in the browser. There is no server, and your results are not sent anywhere.
 
-> Version: 1.0
-
 **Live:** https://ulaskuzgundev.github.io/SpeedTypingPractice/
 
 ## Why
