@@ -17,7 +17,7 @@
 
 - İki mod: süreli (15, 30, 60 veya 120 saniye) ya da kelime sayısı (10, 25, 50 veya 100 kelime).
 - Her testten sonra net WPM, ham WPM, doğruluk, doğru / yanlış kelime ve süre.
-- Net WPM'e göre 🐌 Salyangoz'dan 🦅 Şahin'e kadar bir derece. Ölçek testin altında görülebiliyor.
+- Net WPM'e göre 🐌 Salyangozdan 🦅 Şahine kadar bir derece. Ölçek testin altında görülebiliyor.
 - Özetli bir geçmiş tablosu: en iyi sonuç, son 10 ortalaması, ortalama doğruluk, toplam pratik süresi.
 - Türkçe ve İngilizce arayüz. Kelime listesi de dile göre değişiyor.
 - Chrome, Edge, Brave ve Opera'da istatistikler bilgisayarındaki bir JSON dosyasına kaydediliyor. Diğer tarayıcılarda tarayıcı hafızasında tutuluyor, JSON olarak indirip geri yükleyebiliyorsun.
