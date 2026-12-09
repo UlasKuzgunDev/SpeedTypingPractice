@@ -11,7 +11,7 @@ English | [Türkçe](README.tr.md)
 
 ## Why
 
-This is my first vibecoding project. I made it for my girlfriend, so she could get used to a computer and a keyboard, and I picked the colors for her. It was made with Claude, without any skills, from three prompts: one for the first version of the site, one to add the Turkish / English switch, and one to make it look less AI-generated. After that I had the file and variable names changed to English for GitHub.
+This is my first vibe coding project. I made it for my girlfriend, so she could get used to a computer and a keyboard, and I picked the colors for her. It was made with Claude, without any skills, from three prompts: one for the first version of the site, one to add the Turkish / English switch, and one to make it look less AI-generated. After that I had the file and variable names changed to English for GitHub.
 
 ## Features
 

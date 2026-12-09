@@ -11,7 +11,7 @@
 
 ## Neden
 
-İlk vibecoding projem. Kız arkadaşım bilgisayara ve klavyeye alışsın diye yaptım, renkleri de ona göre seçtim. Claude ile, hiçbir skill kullanmadan, üç promptla yapıldı: sitenin ilk halini veren prompt, Türkçe / İngilizce geçişini ekleyen prompt ve yapay zeka hissinden uzaklaştıran prompt. Sonrasında GitHub için dosya ve değişken isimlerini İngilizceye çevirttim.
+İlk vibe coding projem. Kız arkadaşım bilgisayara ve klavyeye alışsın diye yaptım, renkleri de ona göre seçtim. Claude ile, hiçbir skill kullanmadan, üç promptla yapıldı: sitenin ilk halini veren prompt, Türkçe / İngilizce geçişini ekleyen prompt ve yapay zeka hissinden uzaklaştıran prompt. Sonrasında GitHub için dosya ve değişken isimlerini İngilizceye çevirttim.
 
 ## Özellikler
 
